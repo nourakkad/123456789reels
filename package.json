@@ -1,0 +1,32 @@
+{
+  "name": "product-reels-app",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "api": "npm run dev --workspace=apps/api",
+    "web": "npm run dev --workspace=apps/web",
+    "mobile": "npm --prefix apps/mobile run start",
+    "mobile:android": "npm --prefix apps/mobile run android",
+    "mobile:android:emulator": "npm --prefix apps/mobile run android:emulator",
+    "mobile:apk": "npm --prefix apps/mobile run apk",
+    "mobile:apk:login": "npm --prefix apps/mobile run apk:login",
+    "mobile:apk:whoami": "npm --prefix apps/mobile run apk:whoami",
+    "mobile:build:android": "npm --prefix apps/mobile run build:android",
+    "mobile:build:ios": "npm --prefix apps/mobile run build:ios",
+    "mobile:build:all": "npm --prefix apps/mobile run build:all",
+    "mobile:tunnel": "npm --prefix apps/mobile run start:tunnel",
+    "dev": "concurrently \"npm run api\" \"npm run web\"",
+    "seed": "npm run seed --workspace=apps/api",
+    "build:web": "npm run build --workspace=apps/web",
+    "start:api": "npm run start --workspace=apps/api",
+    "start:web": "npm run start --workspace=apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
